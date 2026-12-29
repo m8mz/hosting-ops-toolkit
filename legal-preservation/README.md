@@ -8,6 +8,8 @@
 
 **The fix:** give one command a domain name and let it do the rest.
 
+**The result:** ⏱️ hours of hands-on work per request became **20–30 minutes**.
+
 ```mermaid
 flowchart LR
     A[🌐 Domain] --> B[🔎 Find account<br/>and server]
