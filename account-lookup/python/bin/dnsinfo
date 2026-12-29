@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+import sys
+import re
+import os
+import pickle
+from bs4 import BeautifulSoup
+HOME = os.environ['HOME']
+sys.path.append(HOME + '/py_modules/')
+from common import CSFE_User
+
+if __name__ == "__main__":
+	session = CSFE_User()
+	if session.isloggedin():
+		user = session.get_user(sys.argv[1])
+		link = "https://admin.example.com/WidgetWrapper.cmp"
+		dataObject = {
+			"defaultTier": "tierIII",
+			"canExpand": 1,
+			"canReload": 1,
+			"cacheLevel": "none",
+			"tool": "/csfe/tools/domainconsole.cmp",
+			"widgetName": "tech_tools_popup",
+			"Domain": "example.com",
+			"username": "myp.testuser",
+			"PropertyID": 33,
+			"subsystemID": 1100,
+			"docPath": "https://wiki.example.com/wiki/index.php/Widgets/tech_tools_popup",
+			"title": "Tools",
+			"load_widget": 1,
+			"__got_widget_js": 1
+		}
+		req = session.send_request(link, dataObject)
+		for td in req.find_all("td", attrs={"class": "displaytable"}):
+			print(td.text.replace("\n\n", "\n"))

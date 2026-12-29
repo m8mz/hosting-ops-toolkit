@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+import sys
+import re
+import os
+import pickle
+from bs4 import BeautifulSoup
+HOME = os.environ['HOME']
+sys.path.append(HOME + '/py_modules/')
+from common import CSFE_User
+
+if __name__ == "__main__":
+	session = CSFE_User()
+	if session.isloggedin():
+		user = session.get_user(sys.argv[1])
+		link = "https://admin.example.com/WidgetWrapper.cmp"
+		dataObject = {
+			"canExpand": 1,
+			"defaultTier": "tierIII",
+			"canReload": 1,
+			"startCollapsed": 1,
+			"cacheLevel": "none",
+			"widgetName": "Technical",
+			"username": user,
+			"subsystemID": 3000,
+			"docPath": "https://wiki.example.com/wiki/index.php/Widgets/Technical",
+			"title": "Technical Information",
+			"load_widget": 1,
+			"__got_widget_js": 1
+		}
+		req = session.send_request(link, dataObject)
+		IP = req.text.split()[-1]
+		if re.match(r'[0-9\.]+', IP):
+			print("VPS IP: {}".format(IP))
+		else:
+			print("Not a VPS account!")
+	else:
+		session.login()

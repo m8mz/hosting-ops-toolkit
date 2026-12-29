@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+import sys
+import re
+import os
+import pickle
+from bs4 import BeautifulSoup
+HOME = os.environ['HOME']
+sys.path.append(HOME + '/py_modules/')
+from common import CSFE_User
+
+if __name__ == "__main__":
+	session = CSFE_User()
+	if session.isloggedin():
+		user = session.get_user(sys.argv[1])
+		link = "https://admin.example.com/WidgetWrapper.cmp"
+		dataObject = {
+			"defaultTier": "tierIII",
+			"canExpand": 1,
+			"cacheTTL": "8 hours",
+			"canReload": 1,
+			"cacheLevel": "perOssUserAndCustomer",
+			"OSSFlag": "CSFE_BASIC",
+			"widgetName": "account_information",
+			"username": user,
+			"subsystemID": 3000,
+			"docPath": "https://wiki.example.com/support/index.php?title=CSFE#Account_Information",
+			"title": "Billing Information",
+			"load_widget": 1,
+			"__got_widget_js": 1
+		}
+		req = session.send_request(link, dataObject)
+		for info in req.find_all("dl"):
+			title = re.findall(r"<dt>(.*)</dt>", str(info))
+			print(title[0])
+			for k in info.find_all("dd"):
+				print("\t{}".format(k.text.replace("\n", "").replace("  ", "")))

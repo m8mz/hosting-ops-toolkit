@@ -1,0 +1,20 @@
+if [ -e /scripts ]; then
+  PATH=$PATH:/scripts
+fi
+
+export PS1="{${LightGreyBG}${Green}\u${Black}[\h]${NC}}${DarkGrey} \w${NC} : "
+alias ll='ls -lahGF'
+alias tlog='tail -f /usr/local/apache/logs/error_log'
+alias htoff='mv .htaccess .htaccess_disabled'
+alias hton='mv .htaccess_disabled .htaccess'
+alias mcount='find /var/spool/exim/input/ -type f | wc -l'
+alias d='df -h && df -i'
+alias fl='du -Sh | sort -rh | head'
+alias revirt='/scripts/clear_orphaned_virtfs_mounts --clearall'
+alias tlsV="openssl ciphers -v | awk '{print $2}' | sort | uniq"
+alias suspendboth='suspendapache && suspendexim'
+alias unsuspendboth='unsuspendapache && unsuspendexim'
+alias hulkoff="yes|mv /var/cpanel/hulkd/enabled /var/cpanel/hulkd/enabled_old;/usr/local/cpanel/etc/init/stopcphulkd;/usr/local/cpanel/bin/cphulk_pam_ctl --disable;"
+alias apachecon="netstat -tun | egrep '80|443' | awk '{print $5}' | cut -d':' -f1 | sort | uniq -c | sort -n"
+alias curcon="netstat -tun | awk 'NR!=1 && NR!=2{print $5}' | cut -d':' -f1 | sort | uniq -c | sort -n"
+alias topemail="awk '/<=/{print $5}' /var/log/exim_mainlog | sort | uniq -c | sort -rn | head"
